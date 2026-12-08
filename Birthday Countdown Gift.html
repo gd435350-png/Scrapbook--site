@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parul's Birthday Countdown 🎁</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-display: 'Baloo 2', cursive, sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-accent: 'Pacifico', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #1a1625;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-accent {
+      font-family: var(--font-accent);
+    }
+
+    /* Mobile Portrait Frame on Desktop */
+    #app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    @media (min-width: 500px) {
+      #app-shell {
+        min-height: 92vh;
+        max-height: 92vh;
+        border-radius: 36px;
+        border: 6px solid rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    /* Theme Backgrounds */
+    .theme-advent {
+      background: linear-gradient(180deg, #fff1ec 0%, #fde6ec 45%, #fff7f2 100%);
+      color: #4b2e39;
+    }
+
+    .theme-journey {
+      background: linear-gradient(180deg, #dff3ff 0%, #eef9e8 45%, #dcf3d8 100%);
+      color: #264336;
+    }
+
+    .theme-sky {
+      background: radial-gradient(circle at 50% 15%, #1e2756 0%, #0e1330 60%, #070a1c 100%);
+      color: #f8fafc;
+    }
+
+    /* Custom Scrollbar */
+    #app-shell::-webkit-scrollbar {
+      width: 4px;
+    }
+    #app-shell::-webkit-scrollbar-thumb {
+      background: rgba(150, 150, 150, 0.3);
+      border-radius: 99px;
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232, 93, 117, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(232, 93, 117, 0); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle {
+      animation: twinkle var(--dur, 2.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.12, 0.92) rotate(3deg); opacity: 1; }
+    }
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flicker 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-12deg) scale(1.08); }
+      40% { transform: rotate(12deg) scale(1.08); }
+      60% { transform: rotate(-10deg) scale(1.05); }
+      80% { transform: rotate(10deg) scale(1.05); }
+    }
+    .shaking {
+      animation: shakeAnim 0.45s ease-in-out;
+    }
+
+    /* Zigzag Banner Divider */
+    .zigzag-divider {
+      height: 12px;
+      background: linear-gradient(135deg, #f9b4c4 25%, transparent 25%) -10px 0,
+                  linear-gradient(225deg, #f9b4c4 25%, transparent 25%) -10px 0,
+                  linear-gradient(315deg, #f9b4c4 25%, transparent 25%),
+                  linear-gradient(45deg, #f9b4c4 25%, transparent 25%);
+      background-size: 20px 12px;
+      opacity: 0.55;
+    }
+
+    /* Advent Door Card 3D Feel */
+    .door-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .door-card:active {
+      transform: scale(0.95);
+    }
+
+    /* Polaroid Develop Effect */
+    .polaroid-photo {
+      transition: filter 1.4s ease, transform 0.6s ease;
+    }
+
+    /* Envelope Flap */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Mobile Frame -->
+  <div id="app-shell" class="theme-advent">
+    <!-- Confetti Canvas Overlay -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 mx-auto" style="max-width: 440px; width: 100%; height: 100%;"></canvas>
+
+    <!-- =========================================================
+         1. WELCOME / ENTRY SCREEN
+    ========================================================== -->
+    <section id="welcome-screen" class="min-h-full flex flex-col items-center justify-between px-6 py-12 text-center relative z-20" style="background: radial-gradient(circle at 50% 35%, #fff5f2 0%, #f8dce2 65%, #e5c6cf 100%); color: #4b2e39;">
+      <!-- Floating decorative sparkles -->
+      <div id="welcome-particles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+      <div class="mt-6 z-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/70 text-rose-500 text-xs font-bold tracking-wider uppercase shadow-sm">
+          ✨ Special Countdown Gift
+        </span>
+      </div>
+
+      <div class="my-auto flex flex-col items-center z-10">
+        <!-- Cute Illustrated Gift Box SVG -->
+        <div class="animate-float mb-6 drop-shadow-xl">
+          <svg width="148" height="148" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shadow -->
+            <ellipse cx="80" cy="144" rx="52" ry="9" fill="#d9a7b2" fill-opacity="0.45"/>
+            <!-- Box Base -->
+            <rect x="30" y="64" width="100" height="76" rx="14" fill="#E65C7B"/>
+            <rect x="30" y="64" width="100" height="10" fill="#C94563" fill-opacity="0.35"/>
+            <!-- Vertical Ribbon -->
+            <rect x="70" y="64" width="20" height="76" fill="#FFD166"/>
+            <!-- Box Lid -->
+            <rect x="22" y="46" width="116" height="24" rx="10" fill="#FF9E7D"/>
+            <rect x="70" y="46" width="20" height="24" fill="#FFD166"/>
+            <!-- Bow Loops -->
+            <path d="M78 46C65 24 42 26 44 41C46 51 67 48 78 46Z" stroke="#FFD166" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M82 46C95 24 118 26 116 41C114 51 93 48 82 46Z" stroke="#FFD166" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="80" cy="46" r="7" fill="#F4B942"/>
+          </svg>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold leading-snug text-[#4b2e39] max-w-xs">
+          <span id="welcome-sender" class="text-[#e04f70]">Adarsh</span> made something special for you 🎁
+        </h1>
+        <p class="text-sm text-[#7a5462] mt-2 max-w-[260px]">
+          A daily surprise countdown leading all the way to your big day, <span id="welcome-recipient" class="font-semibold">Parul</span>!
+        </p>
+
+        <button id="open-gift-btn" class="mt-8 px-8 py-4 rounded-full bg-gradient-to-r from-[#f06584] to-[#e44d6f] text-white font-display font-bold text-lg shadow-lg border-2 border-white/60 animate-pulse-glow active:scale-95 transition-transform flex items-center gap-2 cursor-pointer">
+          <span>Tap to open</span>
+          <span>🎁</span>
+        </button>
+      </div>
+
+      <div class="z-10 text-xs text-[#8a6573] flex items-center gap-2">
+        <span>Made with ❤️ just for you</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. MAIN COUNTDOWN EXPERIENCE
+    ========================================================== -->
+    <main id="main-screen" class="hidden min-h-full pb-28 relative">
+      <!-- Top Bar with Customize Button -->
+      <div class="flex items-center justify-between px-4 pt-4 pb-1 relative z-20">
+        <button id="back-to-welcome-btn" title="Intro Screen" class="px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md transition active:scale-95 cursor-pointer" style="background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.28);">
+          🎁 Intro
+        </button>
+
+        <div id="preview-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-400/90 text-slate-900 text-[11px] font-bold shadow-sm">
+          🔓 Preview Mode On
+        </div>
+
+        <button id="open-customize-btn" class="px-3.5 py-1.5 rounded-full text-xs font-bold backdrop-blur-md shadow-sm flex items-center gap-1.5 transition active:scale-95 cursor-pointer" style="background: rgba(255,255,255,0.85); color: #3b2630;">
+          <span>⚙️</span>
+          <span>Customize</span>
+        </button>
+      </div>
+
+      <!-- Header & Countdown Card -->
+      <header class="px-5 pt-2 pb-4 text-center relative z-10">
+        <h1 class="font-display text-[28px] leading-tight font-extrabold tracking-tight" id="header-title">
+          Parul's Birthday Countdown
+        </h1>
+        <p class="text-xs sm:text-sm opacity-80 mt-1 font-medium">
+          Only this long until the birthday 🎂
+        </p>
+
+        <!-- Live Countdown Digits -->
+        <div id="countdown-box" class="mt-4 rounded-2xl p-3.5 shadow-md backdrop-blur-md grid grid-cols-3 gap-2 border transition-colors" style="background: rgba(255,255,255,0.88); border-color: rgba(255,255,255,0.6); color: #3b2630;">
+          <div class="flex flex-col items-center">
+            <span id="cd-hours" class="font-display text-2xl sm:text-3xl font-extrabold leading-none">31</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-60 mt-1">Hours</span>
+          </div>
+          <div class="flex flex-col items-center border-l border-black/10">
+            <span id="cd-mins" class="font-display text-2xl sm:text-3xl font-extrabold leading-none">22</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-60 mt-1">Min</span>
+          </div>
+          <div class="flex flex-col items-center border-l border-black/10">
+            <span id="cd-secs" class="font-display text-2xl sm:text-3xl font-extrabold leading-none text-[#e44d6f]">58</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider opacity-60 mt-1">Sec</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-4 px-1">
+          <div class="w-full h-2.5 rounded-full overflow-hidden bg-black/10 backdrop-blur-sm">
+            <div id="unlock-progress-bar" class="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-[#ff9e7d] via-[#f06584] to-[#e44d6f]" style="width: 57%;"></div>
+          </div>
+          <p id="unlock-progress-text" class="text-xs font-bold mt-1.5 opacity-85">
+            4/7 surprises unlocked
+          </p>
+        </div>
+
+        <!-- Theme Switcher Pills ("Looks") -->
+        <div class="mt-4 inline-flex p-1 rounded-full backdrop-blur-md border shadow-sm" style="background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.3);">
+          <button data-look="advent" class="look-tab px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">
+            🚪 Advent Doors
+          </button>
+          <button data-look="journey" class="look-tab px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">
+            🗺️ Journey Map
+          </button>
+          <button data-look="sky" class="look-tab px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">
+            ✨ Wish Sky
+          </button>
+        </div>
+      </header>
+
+      <!-- Zigzag Accent (Shown in Advent Look) -->
+      <div id="advent-zigzag" class="zigzag-divider w-full mb-3"></div>
+
+      <!-- =======================================================
+           LOOK 1: ADVENT DOORS VIEW
+      ======================================================== -->
+      <section id="view-advent" class="px-4 pb-6">
+        <p class="text-center text-xs font-semibold opacity-80 mb-3">
+          A new door opens every day 🚪
+        </p>
+        <div id="advent-grid" class="grid grid-cols-3 gap-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Birthday Finale Card inside Advent -->
+        <button id="advent-finale-card" class="mt-4 w-full rounded-2xl p-4 bg-gradient-to-r from-[#ffe2e8] via-[#ffd6e0] to-[#ffe6d9] border-2 border-white shadow-md flex items-center justify-between text-left transition active:scale-98 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-white/90 flex items-center justify-center text-2xl shadow-sm">
+              🎂
+            </div>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-500 block">Grand Finale</span>
+              <h3 class="font-display text-lg font-extrabold text-[#4b2e39]">Birthday Finale</h3>
+              <p id="advent-finale-sub" class="text-xs text-[#7a5462]">Tap to celebrate & blow candles!</p>
+            </div>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-white text-rose-500 flex items-center justify-center font-bold shadow-sm">→</span>
+        </button>
+      </section>
+
+      <!-- =======================================================
+           LOOK 2: JOURNEY MAP VIEW
+      ======================================================== -->
+      <section id="view-journey" class="hidden px-4 pb-6 relative">
+        <p class="text-center text-xs font-semibold text-[#2d5241] mb-3">
+          Every stop is a surprise — let's walk to the birthday! 🚩
+        </p>
+        <div id="journey-container" class="relative w-full mx-auto rounded-3xl bg-white/55 border-2 border-white/80 shadow-inner p-4 overflow-hidden">
+          <!-- SVG Winding Road + Nodes injected via JS -->
+        </div>
+      </section>
+
+      <!-- =======================================================
+           LOOK 3: WISH SKY VIEW
+      ======================================================== -->
+      <section id="view-sky" class="hidden px-4 pb-6 relative">
+        <!-- Twinkling Starfield Layer -->
+        <div id="sky-stars-bg" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <p class="text-center text-xs font-medium text-indigo-200 mb-2 relative z-10">
+          Every star is a wish — by the birthday they make a whole heart ✨
+        </p>
+
+        <!-- Constellation Heart SVG Canvas -->
+        <div class="relative w-full aspect-square max-w-[340px] mx-auto my-1 z-10">
+          <svg id="constellation-svg" viewBox="0 0 320 300" class="w-full h-full overflow-visible">
+            <!-- Heart path & star nodes rendered via JS -->
+          </svg>
+        </div>
+
+        <!-- Horizontal Scrollable Day Pills -->
+        <div id="sky-pills-row" class="flex gap-2 overflow-x-auto pb-2 pt-1 px-1 relative z-10 no-scrollbar">
+          <!-- Day pills rendered via JS -->
+        </div>
+      </section>
+
+      <!-- Footer Signature -->
+      <footer class="text-center text-xs opacity-75 mt-2 pb-4">
+        Made with love by <span id="footer-sender" class="font-bold">Adarsh</span> ❤️
+      </footer>
+
+      <!-- Sticky Bottom Grand Finale Bar -->
+      <div class="fixed bottom-3 left-0 right-0 mx-auto px-4 z-30" style="max-width: 440px;">
+        <button id="sticky-finale-btn" class="w-full py-3 px-4 rounded-2xl shadow-xl backdrop-blur-md flex items-center justify-between border transition active:scale-98 cursor-pointer" style="background: rgba(255, 255, 255, 0.92); border-color: rgba(244, 114, 182, 0.4); color: #3b2630;">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🎂</span>
+            <div class="text-left">
+              <div class="font-display font-extrabold text-sm leading-tight">Grand Finale</div>
+              <div id="sticky-finale-date" class="text-[11px] opacity-75 font-medium">On Birthday • Tap to open cake</div>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-gradient-to-r from-[#f06584] to-[#e44d6f] text-white text-xs font-bold shadow-sm">
+            Open 🕯️
+          </span>
+        </button>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         3. DAILY SURPRISE MINI-GAME MODAL
+    ========================================================== -->
+    <div id="game-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm mx-auto" style="max-width: 440px;">
+      <div class="w-full rounded-3xl bg-[#fff8f6] text-[#3b2630] p-5 shadow-2xl border-2 border-white relative overflow-hidden animate-[fadeIn_0.25s_ease]">
+        <!-- Top Modal Header -->
+        <div class="flex items-center justify-between mb-3">
+          <span id="modal-day-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 font-display font-bold text-xs">
+            Day 1 / 7
+          </span>
+          <span id="modal-game-tag" class="text-xs font-semibold text-rose-400">
+            🎁 Gift Box
+          </span>
+          <button id="close-game-modal" class="w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center font-bold text-sm cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Mini-Game Stage Container -->
+        <div id="game-stage" class="min-h-[250px] flex flex-col items-center justify-center text-center py-2">
+          <!-- Dynamic mini-game UI injected here -->
+        </div>
+
+        <!-- Revealed Message Card (Hidden until game finishes) -->
+        <div id="revealed-message-box" class="hidden mt-3 rounded-2xl bg-white p-4 shadow-md border border-rose-100 text-left transition-all">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-rose-500 mb-1.5">
+            <span>✨</span>
+            <span id="revealed-day-label">Day 1 Surprise</span>
+          </div>
+          <p id="revealed-message-text" class="text-sm sm:text-base leading-relaxed text-[#4b2e39] font-medium">
+            Your custom message appears here!
+          </p>
+          <div class="mt-3 text-right font-accent text-base text-rose-500">
+            — <span id="revealed-sender-name">Adarsh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         4. BIRTHDAY FINALE CAKE MODAL
+    ========================================================== -->
+    <div id="finale-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md mx-auto overflow-y-auto" style="max-width: 440px;">
+      <div class="w-full rounded-3xl bg-gradient-to-b from-[#fff5f7] to-[#ffe8ee] text-[#4b2e39] p-5 shadow-2xl border-2 border-white relative text-center my-auto">
+        <button id="close-finale-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center font-bold text-sm cursor-pointer">
+          ✕
+        </button>
+
+        <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-bold mb-1">
+          🎉 Today is all yours
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#e04f70]">
+          Happy Birthday, <span id="finale-recipient">kumbhkaran</span>!
+        </h2>
+        <p id="candle-instruction" class="text-xs text-[#7a5462] mt-1">
+          Close your eyes, make a wish... and blow out the candles 🕯️
+        </p>
+
+        <!-- Illustrated Multi-Tier Cake with Interactive Candles -->
+        <div class="my-5 flex justify-center">
+          <svg id="birthday-cake-svg" width="250" height="210" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-lg select-none">
+            <!-- Cake Stand -->
+            <ellipse cx="130" cy="204" rx="102" ry="12" fill="#e2d4dc"/>
+            <rect x="112" y="186" width="36" height="18" rx="4" fill="#d1bfc9"/>
+
+            <!-- Bottom Tier -->
+            <rect x="42" y="134" width="176" height="54" rx="16" fill="#e86f8c"/>
+            <!-- Frosting Drips Bottom -->
+            <path d="M42 146C42 139 48 134 55 134H205C212 134 218 139 218 146V152C210 158 202 148 194 154C186 160 178 148 170 155C162 162 154 148 146 154C138 160 130 148 122 155C114 162 106 148 98 154C90 160 82 148 74 155C66 162 58 148 50 154C46 157 42 154 42 150V146Z" fill="#fff6f8"/>
+            <!-- Name on Cake -->
+            <text id="cake-name-text" x="130" y="175" text-anchor="middle" fill="#ffffff" font-family="Baloo 2, sans-serif" font-weight="800" font-size="16">kumbhkaran</text>
+
+            <!-- Top Tier -->
+            <rect x="68" y="86" width="124" height="48" rx="14" fill="#ffb088"/>
+            <path d="M68 98C68 91 74 86 81 86H179C186 86 192 91 192 98V103C184 109 176 99 168 105C160 111 152 99 144 105C136 111 128 99 120 105C112 111 104 99 96 105C88 111 80 99 72 105C70 106 68 104 68 101V98Z" fill="#fff9f5"/>
+
+            <!-- 5 Interactive Candles Group -->
+            <g id="candles-group">
+              <!-- Candle 1 -->
+              <g class="candle-item cursor-pointer" data-idx="0" transform="translate(86, 52)">
+                <rect x="-4" y="10" width="8" height="24" rx="3" fill="#ff758f"/>
+                <path class="candle-flame" d="M0 -4C4 2 5 6 0 10C-5 6 -4 2 0 -4Z" fill="#ffbe0b"/>
+              </g>
+              <!-- Candle 2 -->
+              <g class="candle-item cursor-pointer" data-idx="1" transform="translate(108, 48)">
+                <rect x="-4" y="10" width="8" height="28" rx="3" fill="#72efdd"/>
+                <path class="candle-flame" d="M0 -4C4 2 5 6 0 10C-5 6 -4 2 0 -4Z" fill="#ffbe0b"/>
+              </g>
+              <!-- Candle 3 -->
+              <g class="candle-item cursor-pointer" data-idx="2" transform="translate(130, 44)">
+                <rect x="-4" y="10" width="8" height="32" rx="3" fill="#b5179e"/>
+                <path class="candle-flame" d="M0 -4C4 2 5 6 0 10C-5 6 -4 2 0 -4Z" fill="#ffbe0b"/>
+              </g>
+              <!-- Candle 4 -->
+              <g class="candle-item cursor-pointer" data-idx="3" transform="translate(152, 48)">
+                <rect x="-4" y="10" width="8" height="28" rx="3" fill="#4cc9f0"/>
+                <path class="candle-flame" d="M0 -4C4 2 5 6 0 10C-5 6 -4 2 0 -4Z" fill="#ffbe0b"/>
+              </g>
+              <!-- Candle 5 -->
+              <g class="candle-item cursor-pointer" data-idx="4" transform="translate(174, 52)">
+                <rect x="-4" y="10" width="8" height="24" rx="3" fill="#ff9f1c"/>
+                <path class="candle-flame" d="M0 -4C4 2 5 6 0 10C-5 6 -4 2 0 -4Z" fill="#ffbe0b"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Blow Candles Controls -->
+        <div id="blow-controls" class="flex flex-col items-center gap-2">
+          <button id="mic-blow-btn" class="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#f06584] to-[#e44d6f] text-white font-display font-bold text-base shadow-md flex items-center justify-center gap-2 active:scale-95 transition cursor-pointer">
+            <span>🌬️</span>
+            <span id="mic-btn-label">Blow them out for real</span>
+          </button>
+          <p class="text-[11px] opacity-70">or tap each candle on the cake to blow it out ✨</p>
+        </div>
+
+        <!-- Finale Letter (Revealed after all candles are out) -->
+        <div id="finale-letter-box" class="hidden mt-4 rounded-2xl bg-white p-4 text-left shadow-md border border-rose-100 max-h-60 overflow-y-auto">
+          <div class="flex items-center justify-center gap-3 text-2xl mb-2">
+            <span>🎈</span><span>🎂</span><span>🎁</span>
+          </div>
+          <p id="finale-letter-content" class="text-sm leading-relaxed text-[#4b2e39] whitespace-pre-line font-medium">
+            Very very very happy wala b'day baunii😝.....tujhe apna bday itna psnd nahi par mai chahunga ki iss baar ka Tera bday bohot special hoo....(Mai jo aa gaya tere life 😏)....tere liye bas itna hi kahunga ..jitna kahu utna kam hai ...behene to bohot mili hai aaj tak life par teri jesi ...naahh kabhi na...Haan mana ham saath me nahi hai durr hai apan dono bohot par tere saath kabhi aisa lagta hi nahi ki tu itni dur hai mere se aisa lagta mere paas me hi haii ...hamesha mere low time me mujhe samjhana achhe se batana ...kya sahi hai kya galat iski parakh karana ....jitna bolu na utna kamm hai mai na thora insaan ki tareef kam karta hu🤏🏻..kanjoos hu😁....par tere liye mera least bhi bohot logo ke maximum se bhi upar hogaa....you are my fav comfort zone 🫶🏻🫂....and a thankyou🥂 mere sath abhi tak rehne ke liyee aur aage bhi aise hi saath rehna hai hamesha apne ko....aakhir twins jo hai ham😏....lastlyy a very very happy birthday to you dear 🥂🫶🏻🫂....enjoyy your dayy 🌷....!
+
+Love you. Always.💖🫶🏻
+          </p>
+          <div class="mt-3 text-right font-accent text-lg text-[#e04f70]">
+            — <span id="finale-sender">Adarsh</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         5. CUSTOMIZATION & PREVIEW DRAWER
+    ========================================================== -->
+    <div id="customize-drawer" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex justify-center items-end sm:items-center mx-auto" style="max-width: 440px;">
+      <div class="w-full max-h-[90vh] bg-white text-slate-800 rounded-t-3xl sm:rounded-3xl p-5 overflow-y-auto shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 sticky top-0 bg-white z-10">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-slate-900">Customize Gift 🎁</h2>
+            <p class="text-xs text-slate-500">Edit names, dates, look & daily messages</p>
+          </div>
+          <button id="close-customize-btn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <form id="customize-form" class="space-y-4 mt-4 text-sm">
+          <!-- Preview Mode Toggle -->
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-amber-900 text-xs sm:text-sm">🔓 Unlock All Days (Preview Mode)</div>
+              <div class="text-[11px] text-amber-700">Turn on to test all mini-games immediately</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="cfg-preview-mode" class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+            </label>
+          </div>
+
+          <!-- Names -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Their Name</label>
+              <input type="text" id="cfg-recipient" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-rose-400 font-semibold" placeholder="Parul" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Your Name</label>
+              <input type="text" id="cfg-sender" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-rose-400 font-semibold" placeholder="Adarsh" required>
+            </div>
+          </div>
+
+          <!-- Target Date & Countdown Length -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Birthday Date & Time</label>
+              <input type="datetime-local" id="cfg-date" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-rose-400 text-xs font-semibold" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Countdown Days (1–10)</label>
+              <input type="number" id="cfg-days" min="1" max="10" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-rose-400 font-semibold" required>
+            </div>
+          </div>
+
+          <!-- Default Theme Look -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Calendar Style ("Look")</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="cfg-look" value="advent" class="sr-only peer">
+                <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-rose-500 peer-checked:bg-rose-50 text-center">
+                  <div class="text-lg">🚪</div>
+                  <div class="text-xs font-bold mt-0.5">Advent Doors</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="cfg-look" value="journey" class="sr-only peer">
+                <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 text-center">
+                  <div class="text-lg">🗺️</div>
+                  <div class="text-xs font-bold mt-0.5">Journey Map</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="cfg-look" value="sky" class="sr-only peer">
+                <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 text-center">
+                  <div class="text-lg">✨</div>
+                  <div class="text-xs font-bold mt-0.5">Wish Sky</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Daily Surprise Messages Editor -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-slate-600">Daily Surprise Messages</label>
+              <span class="text-[11px] text-slate-400">7 mini-games rotate automatically</span>
+            </div>
+            <div id="cfg-daily-messages-list" class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+              <!-- Dynamic day inputs -->
+            </div>
+          </div>
+
+          <!-- Birthday Finale Letter -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Birthday Finale Cake Letter 🎂</label>
+            <textarea id="cfg-finale-letter" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-rose-400 text-xs leading-relaxed"></textarea>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-2 pt-2 sticky bottom-0 bg-white pb-1">
+            <button type="button" id="reset-defaults-btn" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
+              Reset
+            </button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#f06584] to-[#e44d6f] text-white font-display font-bold text-base shadow-md cursor-pointer">
+              Save & Apply ✨
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC (SELF-CONTAINED JS)
+  ========================================================== -->
+  <script>
+    (function () {
+      // -------------------------------------------------------
+      // 1. DEFAULT CONFIGURATION & STATE
+      // -------------------------------------------------------
+      const STORAGE_KEY = 'birthday_countdown_gift_parul_v3';
+
+      // Target date set to 10/12/2026 (December 10, 2026 at 00:00)
+      function getDefaultTargetDateISO() {
+        return '2026-12-10T00:00';
+      }
+
+      const DEFAULT_MESSAGES = [
+        "No matter how old you grow, you'll always be that little annoying kid for me. 😂❤️ Never change!",
+        "I hope life gives you all the happiness you've ever wished for. May your smile never fade.",
+        "Chahe kitni bhi fights ho jaayein, at the end of the day you're my sister and that's never gonna change.",
+        "Khuda tumhari zindagi ko itni khushiyon se bhar de ki tumhe kabhi apni kismat se shikayat na ho.",
+        "You don't have to be perfect, you don't have to pretend to be strong. Just be yourself, always.",
+        "Abhi toh bohot saari memories banani baaki hain, bohot saari bakchodi karni baaki hai. Here's to everything ahead!",
+        "I may not say it every day, but I'm genuinely lucky to have you as my sister. Love you more than you know.",
+        "Another day closer to celebrating my favorite sleepyhead! 🌟",
+        "Wishing you endless happiness, warm hugs, and all your favorite treats! 💖",
+        "Almost midnight! Get ready to make the biggest birthday wish ever! 🎂"
+      ];
+
+      const DEFAULT_STATE = {
+        recipientName: 'Parul',
+        finaleNickname: 'kumbhkaran',
+        senderName: 'Adarsh',
+        targetDate: getDefaultTargetDateISO(),
+        totalDays: 7,
+        look: 'advent', // 'advent' | 'journey' | 'sky'
+        previewMode: false, // false = real date lock, true = unlock all days
+        messages: [...DEFAULT_MESSAGES],
+        finaleLetter: "Very very very happy wala b'day baunii😝.....tujhe apna bday itna psnd nahi par mai chahunga ki iss baar ka Tera bday bohot special hoo....(Mai jo aa gaya tere life 😏)....tere liye bas itna hi kahunga ..jitna kahu utna kam hai ...behene to bohot mili hai aaj tak life par teri jesi ...naahh kabhi na...Haan mana ham saath me nahi hai durr hai apan dono bohot par tere saath kabhi aisa lagta hi nahi ki tu itni dur hai mere se aisa lagta mere paas me hi haii ...hamesha mere low time me mujhe samjhana achhe se batana ...kya sahi hai kya galat iski parakh karana ....jitna bolu na utna kamm hai mai na thora insaan ki tareef kam karta hu🤏🏻..kanjoos hu😁....par tere liye mera least bhi bohot logo ke maximum se bhi upar hogaa....you are my fav comfort zone 🫶🏻🫂....and a thankyou🥂 mere sath abhi tak rehne ke liyee aur aage bhi aise hi saath rehna hai hamesha apne ko....aakhir twins jo hai ham😏....lastlyy a very very happy birthday to you dear 🥂🫶🏻🫂....enjoyy your dayy 🌷....!\n\nLove you. Always.💖🫶🏻",
+        openedDays: [] // Tracks which days user has opened
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_STATE };
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            messages: Array.isArray(parsed.messages) ? parsed.messages : [...DEFAULT_MESSAGES],
+            openedDays: Array.isArray(parsed.openedDays) ? parsed.openedDays : []
+          };
+        } catch (e) {
+          return { ...DEFAULT_STATE };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('Could not save to localStorage', e);
+        }
+      }
+
+      // -------------------------------------------------------
+      // 2. MINI-GAME DEFINITIONS (7 GAMES)
+      // -------------------------------------------------------
+      const MINI_GAMES = [
+        { id: 'gift', label: '🎁 Gift Box', hint: 'Pull the ribbon — tap it 🎀' },
+        { id: 'scratch', label: '✨ Scratch Card', hint: 'Scratch it with your finger ✨' },
+        { id: 'letter', label: '💌 Letter', hint: 'Tap the envelope to open 💌' },
+        { id: 'balloons', label: '🎈 Balloons', hint: 'Pop all three balloons 🎈' },
+        { id: 'polaroid', label: '📸 Polaroid', hint: 'Tap the Polaroid to develop it 📸' },
+        { id: 'puzzle', label: '🧩 Photo Puzzle', hint: 'Slide the tiles to finish the heart 🧩' },
+        { id: 'shake', label: '📱 Shake to Reveal', hint: 'Shake your phone or tap rapidly! 💓' }
+      ];
+
+      function getGameForDay(dayNum) {
+        return MINI_GAMES[(dayNum - 1) % MINI_GAMES.length];
+      }
+
+      function getMessageForDay(dayNum) {
+        if (state.messages[dayNum - 1] && state.messages[dayNum - 1].trim() !== '') {
+          return state.messages[dayNum - 1];
+        }
+        return `Surprise #${dayNum} for ${state.recipientName}! Counting down every second to your special day! 💖`;
+      }
+
+      // -------------------------------------------------------
+      // 3. UNLOCK CALCULATION LOGIC
+      // -------------------------------------------------------
+      // Day N unlocks (totalDays - N) days before targetDate at 00:00 local time.
+      // Example: If totalDays = 7 and targetDate is Dec 10, Day 7 unlocks Dec 9, Day 6 unlocks Dec 8, ..., Day 1 unlocks Dec 3.
+      function getDayUnlockTimestamp(dayNum) {
+        const target = new Date(state.targetDate);
+        if (isNaN(target.getTime())) return Date.now();
+        const unlockDate = new Date(target);
+        const daysBefore = state.totalDays - dayNum + 1;
+        unlockDate.setDate(unlockDate.getDate() - daysBefore);
+        unlockDate.setHours(0, 0, 0, 0);
+        return unlockDate.getTime();
+      }
+
+      function isDayUnlocked(dayNum) {
+        if (state.previewMode) return true;
+        return Date.now() >= getDayUnlockTimestamp(dayNum);
+      }
+
+      function getCountdownToTimestamp(ts) {
+        const diff = Math.max(0, ts - Date.now());
+        const totalHours = Math.floor(diff / (1000 * 60 * 60));
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        return { diff, totalHours, days, hours, mins, secs };
+      }
+
+      function formatLockSubtitle(dayNum) {
+        const unlockTs = getDayUnlockTimestamp(dayNum);
+        const { diff, days, hours, mins } = getCountdownToTimestamp(unlockTs);
+        if (diff <= 0) return 'Open';
+        if (days === 0) return `In ${hours}h ${mins}m`;
+        if (days === 1) return `Tomorrow • ${hours}h`;
+        return `In ${days}d ${hours}h`;
+      }
+
+      // -------------------------------------------------------
+      // 4. DOM REFERENCES & INITIALIZATION
+      // -------------------------------------------------------
+      const appShell = document.getElementById('app-shell');
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const mainScreen = document.getElementById('main-screen');
+      const openGiftBtn = document.getElementById('open-gift-btn');
+      const backToWelcomeBtn = document.getElementById('back-to-welcome-btn');
+
+      // Populate floating particles on welcome screen
+      function initWelcomeParticles() {
+        const container = document.getElementById('welcome-particles');
+        container.innerHTML = '';
+        const colors = ['#f06584', '#ffd166', '#ff9e7d', '#a0c4ff', '#bdb2ff'];
+        for (let i = 0; i < 22; i++) {
+          const dot = document.createElement('span');
+          const size = 6 + Math.random() * 8;
+          dot.style.cssText = `
+            position: absolute;
+            width: ${size}px;
+            height: ${size}px;
+            border-radius: ${i % 2 === 0 ? '50%' : '2px'};
+            background: ${colors[i % colors.length]};
+            opacity: ${0.35 + Math.random() * 0.4};
+            left: ${Math.random() * 100}%;
+            top: ${Math.random() * 100}%;
+            animation: floatSlow ${2.5 + Math.random() * 3}s ease-in-out infinite;
+            animation-delay: ${Math.random() * 2}s;
+          `;
+          container.appendChild(dot);
+        }
+      }
+
+      openGiftBtn.addEventListener('click', () => {
+        triggerConfetti(45);
+        welcomeScreen.classList.add('hidden');
+        mainScreen.classList.remove('hidden');
+        renderAll();
+      });
+
+      backToWelcomeBtn.addEventListener('click', () => {
+        mainScreen.classList.add('hidden');
+        welcomeScreen.classList.remove('hidden');
+      });
+
+      // -------------------------------------------------------
+      // 5. LIVE COUNTDOWN TIMER LOOP
+      // -------------------------------------------------------
+      function updateCountdownUI() {
+        const target = new Date(state.targetDate).getTime();
+        const { diff, totalHours, days, hours, mins, secs } = getCountdownToTimestamp(target);
+        const pad = (n) => String(n).padStart(2, '0');
+
+        document.getElementById('cd-hours').textContent = pad(totalHours);
+        document.getElementById('cd-mins').textContent = pad(mins);
+        document.getElementById('cd-secs').textContent = pad(secs);
+
+        const targetObj = new Date(state.targetDate);
+        if (!isNaN(targetObj.getTime())) {
+          const dateStr = targetObj.toLocaleDateString('en-GB'); // DD/MM/YYYY format (10/12/2026)
+          document.getElementById('sticky-finale-date').textContent =
+            diff === 0 ? `It's ${state.finaleNickname || state.recipientName}'s Birthday! 🎉` : `On ${dateStr} • ${days}d ${hours}h left`;
+        }
+      }
+
+      setInterval(updateCountdownUI, 1000);
+
+      // -------------------------------------------------------
+      // 6. RENDERING THE 3 LOOKS (ADVENT, JOURNEY, WISH SKY)
+      // -------------------------------------------------------
+      function applyThemeLook() {
+        appShell.classList.remove('theme-advent', 'theme-journey', 'theme-sky');
+        document.getElementById('view-advent').classList.add('hidden');
+        document.getElementById('view-journey').classList.add('hidden');
+        document.getElementById('view-sky').classList.add('hidden');
+        document.getElementById('advent-zigzag').classList.add('hidden');
+
+        const cdBox = document.getElementById('countdown-box');
+
+        if (state.look === 'advent') {
+          appShell.classList.add('theme-advent');
+          document.getElementById('view-advent').classList.remove('hidden');
+          document.getElementById('advent-zigzag').classList.remove('hidden');
+          cdBox.style.background = 'rgba(255,255,255,0.9)';
+          cdBox.style.color = '#4b2e39';
+        } else if (state.look === 'journey') {
+          appShell.classList.add('theme-journey');
+          document.getElementById('view-journey').classList.remove('hidden');
+          cdBox.style.background = 'rgba(255,255,255,0.92)';
+          cdBox.style.color = '#264336';
+        } else {
+          appShell.classList.add('theme-sky');
+          document.getElementById('view-sky').classList.remove('hidden');
+          cdBox.style.background = 'rgba(255,255,255,0.12)';
+          cdBox.style.color = '#ffffff';
+        }
+
+        // Update active tab pill styling
+        document.querySelectorAll('.look-tab').forEach((btn) => {
+          const isSelected = btn.dataset.look === state.look;
+          if (isSelected) {
+            btn.style.background = state.look === 'sky' ? '#ffd166' : '#ffffff';
+            btn.style.color = '#2b1d24';
+            btn.style.boxShadow = '0 2px 8px rgba(0,0,0,0.12)';
+          } else {
+            btn.style.background = 'transparent';
+            btn.style.color = state.look === 'sky' ? '#e2e8f0' : 'inherit';
+            btn.style.boxShadow = 'none';
+          }
+        });
+      }
+
+      document.querySelectorAll('.look-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.look = btn.dataset.look;
+          saveState();
+          renderAll();
+        });
+      });
+
+      function renderAll() {
+        // Sync Names
+        document.getElementById('welcome-sender').textContent = state.senderName;
+        document.getElementById('welcome-recipient').textContent = state.recipientName;
+        document.getElementById('header-title').textContent = `${state.recipientName}'s Birthday Countdown`;
+        document.getElementById('footer-sender').textContent = state.senderName;
+        const finaleDisplay = state.recipientName.toLowerCase() === 'parul' ? (state.finaleNickname || 'kumbhkaran') : state.recipientName;
+        document.getElementById('finale-recipient').textContent = finaleDisplay;
+        document.getElementById('finale-sender').textContent = state.senderName;
+        document.getElementById('cake-name-text').textContent = finaleDisplay;
+        document.getElementById('finale-letter-content').textContent = state.finaleLetter;
+
+        // Preview Badge
+        const previewBadge = document.getElementById('preview-badge');
+        if (state.previewMode) {
+          previewBadge.classList.remove('hidden');
+        } else {
+          previewBadge.classList.add('hidden');
+        }
+
+        // Calculate unlocked count
+        let unlockedCount = 0;
+        for (let d = 1; d <= state.totalDays; d++) {
+          if (isDayUnlocked(d)) unlockedCount++;
+        }
+
+        const pct = Math.round((unlockedCount / state.totalDays) * 100);
+        document.getElementById('unlock-progress-bar').style.width = `${pct}%`;
+        document.getElementById('unlock-progress-text').textContent = `${unlockedCount}/${state.totalDays} surprises unlocked`;
+
+        applyThemeLook();
+        updateCountdownUI();
+
+        if (state.look === 'advent') renderAdventDoors(unlockedCount);
+        if (state.look === 'journey') renderJourneyMap(unlockedCount);
+        if (state.look === 'sky') renderWishSky(unlockedCount);
+      }
+
+      // -------------------------------------------------------
+      // LOOK A: ADVENT DOORS RENDERER
+      // -------------------------------------------------------
+      function renderAdventDoors(unlockedCount) {
+        const grid = document.getElementById('advent-grid');
+        grid.innerHTML = '';
+
+        const pastelGradients = [
+          'from-[#f7d6e0] to-[#f2b5d4]',
+          'from-[#fde2d2] to-[#fbc4ab]',
+          'from-[#e2ece9] to-[#bee1e6]',
+          'from-[#f9dcc4] to-[#fec89a]'
+        ];
+
+        for (let day = 1; day <= state.totalDays; day++) {
+          const unlocked = isDayUnlocked(day);
+          const isLatest = unlocked && day === unlockedCount;
+          const isOpened = state.openedDays.includes(day);
+          const grad = pastelGradients[(day - 1) % pastelGradients.length];
+
+          const card = document.createElement('button');
+          card.className = `door-card relative rounded-2xl p-3 flex flex-col items-center justify-between aspect-[4/5] border-2 transition cursor-pointer ${
+            unlocked
+              ? `bg-gradient-to-b ${grad} border-white shadow-md`
+              : 'bg-white/55 border-white/70 opacity-80'
+          }`;
+
+          if (isLatest) {
+            card.innerHTML += `
+              <span class="absolute -top-2.5 px-2 py-0.5 rounded-full bg-[#e44d6f] text-white text-[9px] font-extrabold shadow-sm whitespace-nowrap">
+                New surprise! ✨
+              </span>
+            `;
+          }
+
+          if (!unlocked) {
+            card.innerHTML += `
+              <span class="absolute top-2 right-2 text-xs opacity-70">🔒</span>
+            `;
+          } else if (isOpened) {
+            card.innerHTML += `
+              <span class="absolute top-2 right-2 text-xs">💖</span>
+            `;
+          }
+
+          // Door arch aesthetic
+          card.innerHTML += `
+            <div class="w-full flex-1 rounded-t-full border border-white/60 flex items-center justify-center mt-1 relative">
+              <span class="font-display text-3xl font-extrabold ${unlocked ? 'text-[#4b2e39]' : 'text-[#8c6b77]/60'}">
+                ${day}
+              </span>
+              <span class="w-2 h-2 rounded-full bg-amber-400/80 absolute right-2.5 top-1/2 -translate-y-1/2"></span>
+            </div>
+            <div class="mt-2 text-[11px] font-bold ${isLatest ? 'text-[#e04f70]' : 'opacity-80'} leading-tight text-center">
+              ${unlocked ? (isLatest ? "Today's ✨" : 'Open') : formatLockSubtitle(day)}
+            </div>
+          `;
+
+          card.addEventListener('click', () => handleDayClick(day));
+          grid.appendChild(card);
+        }
+      }
+
+      // -------------------------------------------------------
+      // LOOK B: JOURNEY MAP RENDERER
+      // -------------------------------------------------------
+      function renderJourneyMap(unlockedCount) {
+        const container = document.getElementById('journey-container');
+        container.innerHTML = '';
+
+        const stepHeight = 86;
+        const totalHeight = (state.totalDays + 1) * stepHeight + 40;
+        const width = 320;
+
+        // Build winding SVG road
+        let pathD = `M ${width / 2} 30`;
+        const points = [];
+        for (let i = 1; i <= state.totalDays; i++) {
+          const y = i * stepHeight;
+          const x = i % 2 === 1 ? width * 0.28 : width * 0.72;
+          points.push({ day: i, x, y });
+          const prevY = (i - 1) * stepHeight || 30;
+          const prevX = i === 1 ? width / 2 : (i - 1) % 2 === 1 ? width * 0.28 : width * 0.72;
+          const cpY = (prevY + y) / 2;
+          pathD += ` C ${prevX} ${cpY}, ${x} ${cpY}, ${x} ${y}`;
+        }
+
+        // Finale node at bottom
+        const finaleY = (state.totalDays + 1) * stepHeight;
+        const finaleX = width / 2;
+        const lastPt = points[points.length - 1];
+        pathD += ` C ${lastPt.x} ${(lastPt.y + finaleY) / 2}, ${finaleX} ${(lastPt.y + finaleY) / 2}, ${finaleX} ${finaleY}`;
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${width} ${totalHeight}`);
+        svg.classList.add('w-full', 'h-auto', 'block');
+
+        // Decorative Trees & Clouds
+        const decorHTML = `
+          <text x="24" y="55" font-size="22">☁️</text>
+          <text x="260" y="95" font-size="20">🌳</text>
+          <text x="22" y="210" font-size="22">🌲</text>
+          <text x="268" y="310" font-size="22">🌼</text>
+          <text x="26" y="430" font-size="22">🌳</text>
+          <text x="${width / 2 - 22}" y="22" font-family="Baloo 2" font-weight="800" font-size="13" fill="#2d5241">🚩 Start</text>
+        `;
+        svg.innerHTML = decorHTML;
+
+        // Road Outer Border
+        const roadOuter = document.createElementNS(svgNS, 'path');
+        roadOuter.setAttribute('d', pathD);
+        roadOuter.setAttribute('fill', 'none');
+        roadOuter.setAttribute('stroke', '#f5ebe0');
+        roadOuter.setAttribute('stroke-width', '28');
+        roadOuter.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(roadOuter);
+
+        // Road Center Coral Line
+        const roadCenter = document.createElementNS(svgNS, 'path');
+        roadCenter.setAttribute('d', pathD);
+        roadCenter.setAttribute('fill', 'none');
+        roadCenter.setAttribute('stroke', '#f28482');
+        roadCenter.setAttribute('stroke-width', '4');
+        roadCenter.setAttribute('stroke-dasharray', '8 6');
+        roadCenter.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(roadCenter);
+
+        // Render Stop Nodes
+        points.forEach((pt) => {
+          const unlocked = isDayUnlocked(pt.day);
+          const isCurrent = unlocked && pt.day === Math.max(1, unlockedCount);
+          const g = document.createElementNS(svgNS, 'g');
+          g.classList.add('cursor-pointer');
+          g.addEventListener('click', () => handleDayClick(pt.day));
+
+          // Label Card next to node
+          const cardX = pt.x < width / 2 ? pt.x + 28 : pt.x - 168;
+          const labelBg = document.createElementNS(svgNS, 'rect');
+          labelBg.setAttribute('x', cardX);
+          labelBg.setAttribute('y', pt.y - 20);
+          labelBg.setAttribute('width', '140');
+          labelBg.setAttribute('height', '40');
+          labelBg.setAttribute('rx', '12');
+          labelBg.setAttribute('fill', unlocked ? '#ffffff' : 'rgba(255,255,255,0.65)');
+          labelBg.setAttribute('stroke', isCurrent ? '#e44d6f' : '#d8e2dc');
+          labelBg.setAttribute('stroke-width', isCurrent ? '2' : '1');
+          g.appendChild(labelBg);
+
+          const labelText = document.createElementNS(svgNS, 'text');
+          labelText.setAttribute('x', cardX + 12);
+          labelText.setAttribute('y', pt.y + 4);
+          labelText.setAttribute('font-size', '11');
+          labelText.setAttribute('font-weight', '700');
+          labelText.setAttribute('fill', unlocked ? '#264336' : '#7f9188');
+          labelText.textContent = unlocked
+            ? isCurrent
+              ? "Today's surprise ✨"
+              : 'Open — take a look!'
+            : `🔒 ${formatLockSubtitle(pt.day)}`;
+          g.appendChild(labelText);
+
+          // Circle Node
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('cx', pt.x);
+          circle.setAttribute('cy', pt.y);
+          circle.setAttribute('r', '20');
+          circle.setAttribute('fill', isCurrent ? '#e44d6f' : unlocked ? '#2a9d8f' : '#cbd5e1');
+          circle.setAttribute('stroke', '#ffffff');
+          circle.setAttribute('stroke-width', '3.5');
+          g.appendChild(circle);
+
+          const numText = document.createElementNS(svgNS, 'text');
+          numText.setAttribute('x', pt.x);
+          numText.setAttribute('y', pt.y + 5);
+          numText.setAttribute('text-anchor', 'middle');
+          numText.setAttribute('font-family', 'Baloo 2, sans-serif');
+          numText.setAttribute('font-weight', '800');
+          numText.setAttribute('font-size', '15');
+          numText.setAttribute('fill', '#ffffff');
+          numText.textContent = pt.day;
+          g.appendChild(numText);
+
+          // Cute Character Marker on Current Stop
+          if (isCurrent) {
+            const avatar = document.createElementNS(svgNS, 'text');
+            avatar.setAttribute('x', pt.x);
+            avatar.setAttribute('y', pt.y - 25);
+            avatar.setAttribute('text-anchor', 'middle');
+            avatar.setAttribute('font-size', '24');
+            avatar.textContent = '🥳';
+            g.appendChild(avatar);
+          }
+
+          svg.appendChild(g);
+        });
+
+        // Finale Stop at Bottom
+        const finG = document.createElementNS(svgNS, 'g');
+        finG.classList.add('cursor-pointer');
+        finG.addEventListener('click', openFinaleModal);
+        finG.innerHTML = `
+          <rect x="${finaleX - 75}" y="${finaleY - 22}" width="150" height="44" rx="22" fill="#e44d6f" stroke="#ffffff" stroke-width="3"/>
+          <text x="${finaleX}" y="${finaleY + 5}" text-anchor="middle" fill="#ffffff" font-family="Baloo 2" font-weight="800" font-size="14">🎂 Birthday Finale</text>
+        `;
+        svg.appendChild(finG);
+
+        container.appendChild(svg);
+      }
+
+      // -------------------------------------------------------
+      // LOOK C: WISH SKY CONSTELLATION RENDERER
+      // -------------------------------------------------------
+      function renderWishSky(unlockedCount) {
+        // Twinkling Background Stars
+        const starsBg = document.getElementById('sky-stars-bg');
+        starsBg.innerHTML = '';
+        for (let i = 0; i < 36; i++) {
+          const s = document.createElement('span');
+          s.className = 'star-twinkle absolute rounded-full bg-white';
+          const sz = 1.5 + Math.random() * 2.5;
+          s.style.cssText = `
+            width: ${sz}px;
+            height: ${sz}px;
+            left: ${Math.random() * 100}%;
+            top: ${Math.random() * 100}%;
+            --dur: ${2 + Math.random() * 3}s;
+            --delay: ${Math.random() * 2}s;
+          `;
+          starsBg.appendChild(s);
+        }
+
+        const svg = document.getElementById('constellation-svg');
+        svg.innerHTML = '';
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        // Parametric Heart Points around center (160, 145)
+        const starPoints = [];
+        for (let i = 0; i < state.totalDays; i++) {
+          // Start from top center notch (t = 0) and go clockwise around heart
+          const t = (i / state.totalDays) * Math.PI * 2;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          const x = 160 + hx * 7.6;
+          const y = 142 + hy * 7.4;
+          starPoints.push({ day: i + 1, x, y });
+        }
+
+        // Draw faint full dashed heart outline
+        let fullHeartD = '';
+        starPoints.forEach((pt, idx) => {
+          fullHeartD += `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)} `;
+        });
+        fullHeartD += 'Z';
+
+        const outline = document.createElementNS(svgNS, 'path');
+        outline.setAttribute('d', fullHeartD);
+        outline.setAttribute('fill', 'none');
+        outline.setAttribute('stroke', 'rgba(255, 255, 255, 0.16)');
+        outline.setAttribute('stroke-width', '2');
+        outline.setAttribute('stroke-dasharray', '4 6');
+        svg.appendChild(outline);
+
+        // Draw glowing golden constellation line for unlocked stars
+        const unlockedPts = starPoints.filter((p) => isDayUnlocked(p.day));
+        if (unlockedPts.length > 1) {
+          let activeD = '';
+          unlockedPts.forEach((pt, idx) => {
+            activeD += `${idx === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)} `;
+          });
+          if (unlockedPts.length === state.totalDays) activeD += 'Z';
+
+          const glowPath = document.createElementNS(svgNS, 'path');
+          glowPath.setAttribute('d', activeD);
+          glowPath.setAttribute('fill', 'none');
+          glowPath.setAttribute('stroke', '#ffd166');
+          glowPath.setAttribute('stroke-width', '3');
+          glowPath.setAttribute('stroke-linecap', 'round');
+          glowPath.setAttribute('stroke-linejoin', 'round');
+          glowPath.style.filter = 'drop-shadow(0 0 8px rgba(255, 209, 102, 0.85))';
+          svg.appendChild(glowPath);
+        }
+
+        // Center Cake Icon inside Heart
+        const centerCake = document.createElementNS(svgNS, 'g');
+        centerCake.classList.add('cursor-pointer');
+        centerCake.addEventListener('click', openFinaleModal);
+        centerCake.innerHTML = `
+          <circle cx="160" cy="148" r="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,209,102,0.4)" stroke-width="1.5"/>
+          <text x="160" y="156" text-anchor="middle" font-size="24">🎂</text>
+        `;
+        svg.appendChild(centerCake);
+
+        // Plot Star Nodes
+        starPoints.forEach((pt) => {
+          const unlocked = isDayUnlocked(pt.day);
+          const isLatest = unlocked && pt.day === unlockedCount;
+          const g = document.createElementNS(svgNS, 'g');
+          g.classList.add('cursor-pointer');
+          g.addEventListener('click', () => handleDayClick(pt.day));
+
+          if (isLatest) {
+            const halo = document.createElementNS(svgNS, 'circle');
+            halo.setAttribute('cx', pt.x);
+            halo.setAttribute('cy', pt.y);
+            halo.setAttribute('r', '16');
+            halo.setAttribute('fill', 'rgba(255, 209, 102, 0.28)');
+            g.appendChild(halo);
+          }
+
+          const starCircle = document.createElementNS(svgNS, 'circle');
+          starCircle.setAttribute('cx', pt.x);
+          starCircle.setAttribute('cy', pt.y);
+          starCircle.setAttribute('r', unlocked ? '7.5' : '5');
+          starCircle.setAttribute('fill', unlocked ? '#ffd166' : 'rgba(255,255,255,0.35)');
+          if (unlocked) {
+            starCircle.style.filter = 'drop-shadow(0 0 6px #ffd166)';
+          }
+          g.appendChild(starCircle);
+
+          const label = document.createElementNS(svgNS, 'text');
+          label.setAttribute('x', pt.x);
+          label.setAttribute('y', pt.y - 12);
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('font-size', '11');
+          label.setAttribute('font-weight', '700');
+          label.setAttribute('fill', unlocked ? '#ffd166' : '#94a3b8');
+          label.textContent = unlocked ? pt.day : `${pt.day} 🔒`;
+          g.appendChild(label);
+
+          svg.appendChild(g);
+        });
+
+        // Horizontal Day Pills Below Heart
+        const pillsRow = document.getElementById('sky-pills-row');
+        pillsRow.innerHTML = '';
+        for (let day = 1; day <= state.totalDays; day++) {
+          const unlocked = isDayUnlocked(day);
+          const isLatest = unlocked && day === unlockedCount;
+          const pill = document.createElement('button');
+          pill.className = `shrink-0 px-3.5 py-2 rounded-2xl border text-left transition active:scale-95 cursor-pointer ${
+            isLatest
+              ? 'bg-amber-300/25 border-amber-300 text-amber-200'
+              : unlocked
+              ? 'bg-white/15 border-white/25 text-white'
+              : 'bg-white/5 border-white/10 text-slate-400'
+          }`;
+          pill.innerHTML = `
+            <div class="font-display font-extrabold text-xs">Day ${day}</div>
+            <div class="text-[10px] opacity-85">${unlocked ? (isLatest ? 'New surprise!' : 'Open ✨') : `🔒 ${formatLockSubtitle(day)}`}</div>
+          `;
+          pill.addEventListener('click', () => handleDayClick(day));
+          pillsRow.appendChild(pill);
+        }
+      }
+
+      // -------------------------------------------------------
+      // 7. HANDLE DAY CLICK & 7 INTERACTIVE MINI-GAMES
+      // -------------------------------------------------------
+      const gameModal = document.getElementById('game-modal');
+      const gameStage = document.getElementById('game-stage');
+      const revealedBox = document.getElementById('revealed-message-box');
+
+      function handleDayClick(dayNum) {
+        const unlocked = isDayUnlocked(dayNum);
+        const game = getGameForDay(dayNum);
+
+        document.getElementById('modal-day-badge').textContent = `Day ${dayNum} / ${state.totalDays}`;
+        document.getElementById('modal-game-tag').textContent = game.label;
+        document.getElementById('revealed-day-label').textContent = `Day ${dayNum} surprise`;
+        document.getElementById('revealed-message-text').textContent = getMessageForDay(dayNum);
+        document.getElementById('revealed-sender-name').textContent = state.senderName;
+
+        revealedBox.classList.add('hidden');
+        gameStage.innerHTML = '';
+        gameModal.classList.remove('hidden');
+
+        // Locked State Preview
+        if (!unlocked) {
+          gameStage.innerHTML = `
+            <div class="py-6 flex flex-col items-center">
+              <div class="w-16 h-16 rounded-2xl bg-rose-100 text-3xl flex items-center justify-center mb-3 shadow-inner">🔒</div>
+              <h3 class="font-display text-xl font-extrabold text-[#4b2e39]">Patience, ${state.recipientName}!</h3>
+              <p class="text-xs text-[#7a5462] mt-1 max-w-[240px]">
+                This surprise unlocks <span class="font-bold text-rose-500">${formatLockSubtitle(dayNum)}</span>. Come back at midnight!
+              </p>
+              <button id="unlock-now-preview-btn" class="mt-5 px-4 py-2 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300 cursor-pointer">
+                🔓 Turn on Preview Mode to peek
+              </button>
+            </div>
+          `;
+          document.getElementById('unlock-now-preview-btn').addEventListener('click', () => {
+            state.previewMode = true;
+            saveState();
+            renderAll();
+            handleDayClick(dayNum);
+          });
+          return;
+        }
+
+        // Launch Assigned Mini-Game
+        function onWin() {
+          if (!state.openedDays.includes(dayNum)) {
+            state.openedDays.push(dayNum);
+            saveState();
+            renderAll();
+          }
+          triggerConfetti(35);
+          revealedBox.classList.remove('hidden');
+        }
+
+        if (game.id === 'gift') renderGiftBoxGame(gameStage, game.hint, onWin);
+        else if (game.id === 'scratch') renderScratchCardGame(gameStage, game.hint, onWin);
+        else if (game.id === 'letter') renderLetterGame(gameStage, game.hint, onWin);
+        else if (game.id === 'balloons') renderBalloonsGame(gameStage, game.hint, onWin);
+        else if (game.id === 'polaroid') renderPolaroidGame(gameStage, game.hint, onWin);
+        else if (game.id === 'puzzle') renderPuzzleGame(gameStage, game.hint, onWin);
+        else renderShakeGame(gameStage, game.hint, onWin);
+      }
+
+      document.getElementById('close-game-modal').addEventListener('click', () => {
+        gameModal.classList.add('hidden');
+      });
+
+      // --- Mini-Game 1: Gift Box ---
+      function renderGiftBoxGame(stage, hint, onWin) {
+        stage.innerHTML = `
+          <p class="text-xs font-bold text-[#7a5462] mb-4">${hint}</p>
+          <button id="gift-tap-target" class="relative p-4 transition-transform active:scale-90 cursor-pointer focus:outline-none">
+            <svg id="gift-box-svg" width="150" height="150" viewBox="0 0 160 160" fill="none">
+              <rect x="30" y="66" width="100" height="74" rx="14" fill="#E65C7B"/>
+              <rect x="70" y="66" width="20" height="74" fill="#FFD166"/>
+              <g id="gift-lid" style="transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <rect x="22" y="46" width="116" height="24" rx="10" fill="#FF9E7D"/>
+                <rect x="70" y="46" width="20" height="24" fill="#FFD166"/>
+                <path d="M78 46C65 24 42 26 44 41C46 51 67 48 78 46Z" stroke="#FFD166" stroke-width="8" stroke-linecap="round"/>
+                <path d="M82 46C95 24 118 26 116 41C114 51 93 48 82 46Z" stroke="#FFD166" stroke-width="8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </button>
+        `;
+        let opened = false;
+        document.getElementById('gift-tap-target').addEventListener('click', () => {
+          if (opened) return;
+          opened = true;
+          const lid = document.getElementById('gift-lid');
+          lid.style.transform = 'translateY(-28px) rotate(-12deg)';
+          onWin();
+        });
+      }
+
+      // --- Mini-Game 2: Scratch Card ---
+      function renderScratchCardGame(stage, hint, onWin) {
+        stage.innerHTML = `
+          <p class="text-xs font-bold text-[#7a5462] mb-3">${hint}</p>
+          <div class="relative w-60 h-40 rounded-2xl overflow-hidden shadow-md border-2 border-rose-200 bg-gradient-to-br from-rose-100 to-amber-100 flex items-center justify-center">
+            <div class="text-center px-4">
+              <div class="text-3xl mb-1">💖</div>
+              <div class="font-display font-extrabold text-sm text-rose-600">Surprise Unlocked!</div>
+            </div>
+            <canvas id="scratch-canvas" width="240" height="160" class="absolute inset-0 w-full h-full cursor-crosshair touch-none"></canvas>
+          </div>
+          <button id="scratch-skip-btn" class="mt-2.5 text-[11px] font-bold text-rose-400 underline cursor-pointer">
+            Just show me
+          </button>
+        `;
+
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Decorative foil shimmer text
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 16px "Baloo 2", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✨ SCRATCH ME ✨', canvas.width / 2, canvas.height / 2 + 5);
+
+        let isDrawing = false;
+        let won = false;
+        let strokes = 0;
+
+        function scratchAt(clientX, clientY) {
+          if (won) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = ((clientX - rect.left) / rect.width) * canvas.width;
+          const y = ((clientY - rect.top) / rect.height) * canvas.height;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+          strokes++;
+          if (strokes > 28) {
+            won = true;
+            canvas.style.opacity = '0';
+            canvas.style.transition = 'opacity 0.4s ease';
+            onWin();
+          }
+        }
+
+        canvas.addEventListener('mousedown', () => (isDrawing = true));
+        window.addEventListener('mouseup', () => (isDrawing = false));
+        canvas.addEventListener('mousemove', (e) => {
+          if (isDrawing) scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('touchstart', (e) => {
+          isDrawing = true;
+          scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => {
+          if (isDrawing) scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        document.getElementById('scratch-skip-btn').addEventListener('click', () => {
+          if (!won) {
+            won = true;
+            canvas.style.display = 'none';
+            onWin();
+          }
+        });
+      }
+
+      // --- Mini-Game 3: Sealed Letter ---
+      function renderLetterGame(stage, hint, onWin) {
+        stage.innerHTML = `
+          <p class="text-xs font-bold text-[#7a5462] mb-4">${hint}</p>
+          <div id="envelope-wrap" class="relative w-64 h-40 cursor-pointer select-none">
+            <!-- Envelope Back -->
+            <div class="absolute inset-0 rounded-2xl bg-[#e6ccb2] shadow-md border border-[#ddb892]"></div>
+            <!-- Rising Paper Sheet -->
+            <div id="letter-sheet" class="absolute left-4 right-4 top-4 bottom-4 rounded-xl bg-white p-3 shadow transition-transform duration-700 flex flex-col items-start justify-center border border-rose-100">
+              <span class="font-accent text-sm text-rose-500">Dear ${state.recipientName},</span>
+              <span class="text-[11px] text-slate-400 mt-1">A special note just for you...</span>
+            </div>
+            <!-- Envelope Front Pocket -->
+            <div class="absolute inset-x-0 bottom-0 h-24 rounded-b-2xl bg-[#ddb892]" style="clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);"></div>
+            <!-- Top Flap -->
+            <div id="env-flap" class="envelope-flap absolute inset-x-0 top-0 h-24 rounded-t-2xl bg-[#cbb094] flex items-center justify-center" style="clip-path: polygon(0 0, 100% 0, 50% 65%);">
+              <span class="text-lg -mt-4">❤️</span>
+            </div>
+          </div>
+        `;
+        let opened = false;
+        document.getElementById('envelope-wrap').addEventListener('click', () => {
+          if (opened) return;
+          opened = true;
+          document.getElementById('envelope-wrap').classList.add('envelope-open');
+          document.getElementById('letter-sheet').style.transform = 'translateY(-36px)';
+          setTimeout(onWin, 350);
+        });
+      }
+
+      // --- Mini-Game 4: Pop 3 Balloons ---
+      function renderBalloonsGame(stage, hint, onWin) {
+        stage.innerHTML = `
+          <p class="text-xs font-bold text-[#7a5462] mb-4">${hint}</p>
+          <div class="flex items-center justify-center gap-4 py-4">
+            <button class="balloon-btn text-6xl transition-transform hover:scale-110 active:scale-75 cursor-pointer animate-float" style="animation-delay: 0s;">🎈</button>
+            <button class="balloon-btn text-6xl transition-transform hover:scale-110 active:scale-75 cursor-pointer animate-float" style="animation-delay: 0.4s; filter: hue-rotate(110deg);">🎈</button>
+            <button class="balloon-btn text-6xl transition-transform hover:scale-110 active:scale-75 cursor-pointer animate-float" style="animation-delay: 0.8s; filter: hue-rotate(220deg);">🎈</button>
+          </div>
+          <p id="balloon-counter" class="text-xs font-bold text-rose-500">0 / 3 popped</p>
+        `;
+        let popped = 0;
+        stage.querySelectorAll('.balloon-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.popped) return;
+            btn.dataset.popped = '1';
+            btn.textContent = '💥';
+            btn.classList.remove('animate-float');
+            popped++;
+            document.getElementById('balloon-counter').textContent = `${popped} / 3 popped`;
+            if (popped === 3) {
+              setTimeout(onWin, 250);
+            }
+          });
+        });
+      }
+
+      // --- Mini-Game 5: Polaroid Develop ---
+      function renderPolaroidGame(stage, hint, onWin) {
+        stage.innerHTML = `
+          <p class="text-xs font-bold text-[#7a5462] mb-3">${hint}</p>
+          <div id="polaroid-card" class="w-56 bg-white p-3 pb-4 rounded-xl shadow-lg border border-slate-100 cursor-pointer transition-transform active:scale-95">
+            <div id="polaroid-film" class="polaroid-photo w-full h-36 rounded-lg bg-gradient-to-tr from-rose-300 via-pink-200 to-amber-200 flex flex-col items-center justify-center" style="filter: brightness(0.15) blur(8px);">
+              <span class="text-4xl">🌸✨🎂</span>
+              <span class="font-display font-extrabold text-sm text-rose-700 mt-1">Just Be Yourself</span>
+            </div>
+            <div class="mt-2.5 font-accent text-xs text-slate-600 leading-snug">
+              ${state.recipientName} & ${state.senderName} ❤️
+            </div>
+          </div>
+        `;
+        let developed = false;
+        document.getElementById('polaroid-card').addEventListener('click', () => {
+          if (developed) return;
+          developed = true;
+          document.getElementById('polaroid-film').style.filter = 'brightness(1) blur(0px)';
+          setTimeout(onWin, 650);
+        });
+      }
+
+      // --- Mini-Game 6: 3x3 Sliding Photo Puzzle ---
+      function renderPuzzleGame(stage, hint, onWin) {
+        // 8 tiles + 1 empty slot (0)
+        // Solved state: [1, 2, 3, 4, 5, 6, 7, 8, 0]
+        // Start just 2 moves away from solved so it's super fun and quick on mobile
+        let board = [1, 2, 3, 4, 5, 0, 7, 8, 6];
+        const tileIcons = ['', '🌸', '✨', '🎀', '💖', '🎂', '🌷', '🎈', '🌟'];
+        let won = false;
+
+        stage.innerHTML = `
+          <p class="text-xs font-bold text-[#7a5462] mb-2">${hint}</p>
+          <div id="puzzle-grid" class="grid grid-cols-3 gap-1.5 w-52 h-52 p-2 rounded-2xl bg-rose-100 border-2 border-white shadow-inner"></div>
+          <button id="puzzle-solve-btn" class="mt-2.5 text-[11px] font-bold text-rose-500 underline cursor-pointer">
+            Auto-complete puzzle ✨
+          </button>
+        `;
+
+        const gridEl = document.getElementById('puzzle-grid');
+
+        function drawBoard() {
+          gridEl.innerHTML = '';
+          board.forEach((val, idx) => {
+            const cell = document.createElement('button');
+            if (val === 0) {
+              cell.className = 'rounded-xl bg-white/40';
+            } else {
+              cell.className = 'rounded-xl bg-white shadow-sm flex flex-col items-center justify-center font-display font-extrabold text-rose-500 text-sm cursor-pointer active:scale-95 transition';
+              cell.innerHTML = `<span class="text-xl">${tileIcons[val]}</span><span class="text-[10px] opacity-60">${val}</span>`;
+              cell.addEventListener('click', () => tryMove(idx));
+            }
+            gridEl.appendChild(cell);
+          });
+        }
+
+        function tryMove(idx) {
+          if (won) return;
+          const emptyIdx = board.indexOf(0);
+          const r1 = Math.floor(idx / 3), c1 = idx % 3;
+          const r2 = Math.floor(emptyIdx / 3), c2 = emptyIdx % 3;
+          if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+            [board[idx], board[emptyIdx]] = [board[emptyIdx], board[idx]];
+            drawBoard();
+            checkSolved();
+          }
+        }
+
+        function checkSolved() {
+          const isSolved = board.every((v, i) => (i === 8 ? v === 0 : v === i + 1));
+          if (isSolved && !won) {
+            won = true;
+            onWin();
+          }
+        }
+
+        document.getElementById('puzzle-solve-btn').addEventListener('click', () => {
+          board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+          drawBoard();
+          checkSolved();
+        });
+
+        drawBoard();
+      }
+
+      // --- Mini-Game 7: Shake / Rapid Tap to Reveal ---
+      function renderShakeGame(stage, hint, onWin) {
+        stage.innerHTML = `
+          <p class="text-xs font-bold text-[#7a5462] mb-3">${hint}</p>
+          <div id="shake-phone-icon" class="w-24 h-36 rounded-3xl bg-slate-800 border-4 border-slate-600 flex items-center justify-center shadow-xl my-2 cursor-pointer select-none">
+            <span class="text-4xl animate-pulse">💓</span>
+          </div>
+          <div class="w-48 h-2.5 rounded-full bg-rose-100 overflow-hidden mt-3">
+            <div id="shake-meter" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-150" style="width: 10%;"></div>
+          </div>
+          <button id="shake-tap-btn" class="mt-3 px-5 py-2 rounded-full bg-rose-100 text-rose-600 font-bold text-xs active:scale-90 transition cursor-pointer">
+            Tap or Shake! 📳
+          </button>
+        `;
+
+        let progress = 10;
+        let won = false;
+        const phoneIcon = document.getElementById('shake-phone-icon');
+        const meter = document.getElementById('shake-meter');
+
+        function boostProgress() {
+          if (won) return;
+          progress = Math.min(100, progress + 22);
+          meter.style.width = `${progress}%`;
+          phoneIcon.classList.remove('shaking');
+          void phoneIcon.offsetWidth;
+          phoneIcon.classList.add('shaking');
+
+          if (progress >= 100) {
+            won = true;
+            onWin();
+          }
+        }
+
+        phoneIcon.addEventListener('click', boostProgress);
+        document.getElementById('shake-tap-btn').addEventListener('click', boostProgress);
+
+        // Optional DeviceMotion shake listener
+        function handleMotion(e) {
+          if (won || gameModal.classList.contains('hidden')) {
+            window.removeEventListener('devicemotion', handleMotion);
+            return;
+          }
+          const acc = e.accelerationIncludingGravity;
+          if (acc && (Math.abs(acc.x) > 16 || Math.abs(acc.y) > 16)) {
+            boostProgress();
+          }
+        }
+        window.addEventListener('devicemotion', handleMotion);
+      }
+
+      // -------------------------------------------------------
+      // 8. BIRTHDAY FINALE CAKE & CANDLE BLOWING
+      // -------------------------------------------------------
+      const finaleModal = document.getElementById('finale-modal');
+      let candlesLit = [true, true, true, true, true];
+      let audioStream = null;
+
+      function openFinaleModal() {
+        candlesLit = [true, true, true, true, true];
+        document.querySelectorAll('.candle-flame').forEach((f) => (f.style.display = 'block'));
+        document.getElementById('finale-letter-box').classList.add('hidden');
+        document.getElementById('blow-controls').classList.remove('hidden');
+        document.getElementById('mic-btn-label').textContent = 'Blow them out for real';
+        document.getElementById('candle-instruction').textContent =
+          'Close your eyes, make a wish... and blow out the candles 🕯️';
+        finaleModal.classList.remove('hidden');
+      }
+
+      function stopMicStream() {
+        if (audioStream) {
+          audioStream.getTracks().forEach((t) => t.stop());
+          audioStream = null;
+        }
+      }
+
+      function closeFinaleModal() {
+        stopMicStream();
+        finaleModal.classList.add('hidden');
+      }
+
+      document.getElementById('advent-finale-card').addEventListener('click', openFinaleModal);
+      document.getElementById('sticky-finale-btn').addEventListener('click', openFinaleModal);
+      document.getElementById('close-finale-modal').addEventListener('click', closeFinaleModal);
+
+      function extinguishCandle(idx) {
+        if (!candlesLit[idx]) return;
+        candlesLit[idx] = false;
+        const flames = document.querySelectorAll('.candle-flame');
+        if (flames[idx]) flames[idx].style.display = 'none';
+
+        if (candlesLit.every((c) => !c)) {
+          stopMicStream();
+          triggerConfetti(90);
+          document.getElementById('blow-controls').classList.add('hidden');
+          document.getElementById('candle-instruction').textContent =
+            `Yay! Happy Birthday ${state.recipientName}! 🎉✨`;
+          document.getElementById('finale-letter-box').classList.remove('hidden');
+        }
+      }
+
+      function blowAllCandlesGradually() {
+        [0, 1, 2, 3, 4].forEach((idx, i) => {
+          setTimeout(() => extinguishCandle(idx), i * 160);
+        });
+      }
+
+      // Tap individual candles
+      document.querySelectorAll('.candle-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const idx = Number(item.dataset.idx);
+          extinguishCandle(idx);
+        });
+      });
+
+      // Microphone volume detection with instant graceful fallback
+      document.getElementById('mic-blow-btn').addEventListener('click', async () => {
+        const label = document.getElementById('mic-btn-label');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          blowAllCandlesGradually();
+          return;
+        }
+
+        try {
+          label.textContent = 'Blow into your mic now... 🌬️';
+          audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const source = audioCtx.createMediaStreamSource(audioStream);
+          const analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          source.connect(analyser);
+          const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+          let checks = 0;
+          const interval = setInterval(() => {
+            if (!audioStream) {
+              clearInterval(interval);
+              return;
+            }
+            analyser.getByteFrequencyData(dataArray);
+            const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
+            checks++;
+            if (avg > 42 || checks > 28) {
+              clearInterval(interval);
+              blowAllCandlesGradually();
+            }
+          }, 120);
+        } catch (err) {
+          // If mic permission denied or unavailable, blow candles immediately
+          blowAllCandlesGradually();
+        }
+      });
+
+      // -------------------------------------------------------
+      // 9. CUSTOMIZATION & PREVIEW DRAWER
+      // -------------------------------------------------------
+      const customizeDrawer = document.getElementById('customize-drawer');
+      const cfgDaysInput = document.getElementById('cfg-days');
+      const cfgMessagesList = document.getElementById('cfg-daily-messages-list');
+
+      function renderDailyMessageInputs(count) {
+        cfgMessagesList.innerHTML = '';
+        for (let i = 1; i <= count; i++) {
+          const game = getGameForDay(i);
+          const val = state.messages[i - 1] || '';
+          const row = document.createElement('div');
+          row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200';
+          row.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
+              <span>Day ${i} Surprise</span>
+              <span class="text-rose-500">${game.label}</span>
+            </div>
+            <input type="text" data-day-msg="${i}" value="${val.replace(/"/g, '&quot;')}" placeholder="Write a sweet message for Day ${i}..." class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs focus:outline-none focus:border-rose-400">
+          `;
+          cfgMessagesList.appendChild(row);
+        }
+      }
+
+      document.getElementById('open-customize-btn').addEventListener('click', () => {
+        document.getElementById('cfg-preview-mode').checked = state.previewMode;
+        document.getElementById('cfg-recipient').value = state.recipientName;
+        document.getElementById('cfg-sender').value = state.senderName;
+        document.getElementById('cfg-date').value = state.targetDate;
+        cfgDaysInput.value = state.totalDays;
+        document.getElementById('cfg-finale-letter').value = state.finaleLetter;
+
+        document.querySelectorAll('input[name="cfg-look"]').forEach((r) => {
+          r.checked = r.value === state.look;
+        });
+
+        renderDailyMessageInputs(state.totalDays);
+        customizeDrawer.classList.remove('hidden');
+      });
+
+      cfgDaysInput.addEventListener('change', () => {
+        const clamped = Math.max(1, Math.min(10, Number(cfgDaysInput.value) || 7));
+        cfgDaysInput.value = clamped;
+        renderDailyMessageInputs(clamped);
+      });
+
+      document.getElementById('close-customize-btn').addEventListener('click', () => {
+        customizeDrawer.classList.add('hidden');
+      });
+
+      document.getElementById('customize-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.previewMode = document.getElementById('cfg-preview-mode').checked;
+        state.recipientName = document.getElementById('cfg-recipient').value.trim() || 'Parul';
+        state.senderName = document.getElementById('cfg-sender').value.trim() || 'Adarsh';
+        state.targetDate = document.getElementById('cfg-date').value || getDefaultTargetDateISO();
+        state.totalDays = Math.max(1, Math.min(10, Number(cfgDaysInput.value) || 7));
+        state.finaleLetter = document.getElementById('cfg-finale-letter').value.trim() || DEFAULT_STATE.finaleLetter;
+
+        const selectedLook = document.querySelector('input[name="cfg-look"]:checked');
+        if (selectedLook) state.look = selectedLook.value;
+
+        const updatedMsgs = [...state.messages];
+        cfgMessagesList.querySelectorAll('input[data-day-msg]').forEach((inp) => {
+          const idx = Number(inp.dataset.dayMsg) - 1;
+          updatedMsgs[idx] = inp.value;
+        });
+        state.messages = updatedMsgs;
+
+        saveState();
+        renderAll();
+        customizeDrawer.classList.add('hidden');
+        triggerConfetti(30);
+      });
+
+      document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = {
+          ...DEFAULT_STATE,
+          targetDate: getDefaultTargetDateISO(),
+          messages: [...DEFAULT_MESSAGES],
+          openedDays: []
+        };
+        saveState();
+        renderAll();
+        customizeDrawer.classList.add('hidden');
+      });
+
+      // -------------------------------------------------------
+      // 10. LIGHTWEIGHT CONFETTI PARTICLE ENGINE
+      // -------------------------------------------------------
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeConfettiCanvas() {
+        confettiCanvas.width = confettiCanvas.offsetWidth || 440;
+        confettiCanvas.height = confettiCanvas.offsetHeight || window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfettiCanvas);
+
+      function triggerConfetti(count = 50) {
+        resizeConfettiCanvas();
+        const palette = ['#f06584', '#ffd166', '#06d6a0', '#4cc9f0', '#ff9e7d', '#c77dff'];
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+            y: confettiCanvas.height * 0.35,
+            vx: (Math.random() - 0.5) * 9,
+            vy: -4 - Math.random() * 7,
+            size: 5 + Math.random() * 6,
+            color: palette[i % palette.length],
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 12
+          });
+        }
+        if (!confettiAnimId) animateConfetti();
+      }
+
+      function animateConfetti() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28; // gravity
+          p.rot += p.vRot;
+
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rot * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          cCtx.restore();
+        });
+
+        confettiPieces = confettiPieces.filter((p) => p.y < confettiCanvas.height + 20);
+        if (confettiPieces.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiAnimId = null;
+        }
+      }
+
+      // -------------------------------------------------------
+      // BOOTSTRAP APP ON LOAD
+      // -------------------------------------------------------
+      window.addEventListener('load', () => {
+        initWelcomeParticles();
+        resizeConfettiCanvas();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
